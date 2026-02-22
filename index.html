@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The New York Medical Tribune</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #f4f4f4;
+margin: 0;
+padding: 0;
+}
+header {
+background: black;
+color: white;
+text-align: center;
+padding: 20px;
+}
+.container {
+padding: 20px;
+max-width: 800px;
+margin: auto;
+background: white;
+}
+h1, h2 {
+text-align: center;
+}
+button {
+padding: 10px;
+margin: 10px 0;
+width: 100%;
+cursor: pointer;
+}
+.results {
+margin-top: 20px;
+}
+.bar {
+height: 20px;
+background: black;
+margin-bottom: 5px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>The New York Medical Tribune</h1>
+<p>Special Report: Dehumanization in Healthcare</p>
+</header>
+
+<div class="container">
+<h2>Survey Results</h2>
+<p>Have you ever felt dehumanized in a healthcare setting?</p>
+
+<button onclick="vote('yes')">Yes</button>
+<button onclick="vote('no')">No</button>
+<button onclick="vote('unsure')">Not Sure</button>
+
+<div class="results">
+<p>Yes: <span id="yesPercent">0</span>%</p>
+<div id="yesBar" class="bar"></div>
+
+<p>No: <span id="noPercent">0</span>%</p>
+<div id="noBar" class="bar"></div>
+
+<p>Not Sure: <span id="unsurePercent">0</span>%</p>
+<div id="unsureBar" class="bar"></div>
+</div>
+</div>
+
+<script>
+let results = JSON.parse(localStorage.getItem("surveyResults")) || {
+yes: 45,
+no: 30,
+unsure: 25
+};
+
+function vote(option) {
+results[option]++;
+localStorage.setItem("surveyResults", JSON.stringify(results));
+updateResults();
+}
+
+function updateResults() {
+let total = results.yes + results.no + results.unsure;
+
+let yesPercent = Math.round((results.yes / total) * 100);
+let noPercent = Math.round((results.no / total) * 100);
+let unsurePercent = Math.round((results.unsure / total) * 100);
+
+document.getElementById("yesPercent").innerText = yesPercent;
+document.getElementById("noPercent").innerText = noPercent;
+document.getElementById("unsurePercent").innerText = unsurePercent;
+
+document.getElementById("yesBar").style.width = yesPercent + "%";
+document.getElementById("noBar").style.width = noPercent + "%";
+document.getElementById("unsureBar").style.width = unsurePercent + "%";
+}
+
+updateResults();
+</script>
+
+</body>
+</html>
